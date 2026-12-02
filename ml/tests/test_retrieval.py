@@ -129,3 +129,36 @@ def test_chunker_dehyphenates_and_unwraps_lines():
 
 def test_chunker_drops_scraps():
     assert chunker.chunk_text("too short") == []
+
+
+def test_no_document_fills_more_than_its_cap(monkeypatch):
+    monkeypatch.setattr(settings, "rag_max_per_doc", 2)
+    records = [{"doc_id": d} for d in ("a", "a", "a", "b", "a", "c")]
+    ranked = [(i, 1.0 - i / 10) for i in range(len(records))]
+    picked = [records[i]["doc_id"] for i, _ in index._diversify(ranked, records, 4)]
+    assert picked == ["a", "a", "b", "c"]
+
+
+def test_capped_chunks_backfill_when_documents_run_out(monkeypatch):
+    monkeypatch.setattr(settings, "rag_max_per_doc", 1)
+    records = [{"doc_id": "a"}] * 4
+    ranked = [(i, 1.0) for i in range(4)]
+    assert len(index._diversify(ranked, records, 3)) == 3
+
+
+def test_markdown_documents_are_read_from_the_corpus_dir():
+    from app.llm.retrieval import ingest
+
+    docs = {d["id"]: d for d in ingest.load_manifest()}
+    body = ingest.read_document(docs["24"])
+    assert body and "K02.1" in body and "Rekomendasi tindakan utama" in body
+
+
+def test_committed_index_holds_the_clinic_sop():
+    chunks = json.loads((settings.rag_index_dir / "chunks.json").read_text(encoding="utf-8"))
+    import numpy as np
+
+    dense = np.load(settings.rag_index_dir / "dense.npy")
+    assert dense.shape[0] == len(chunks)
+    sop = [c for c in chunks if c["doc_id"] in ("24", "25", "26")]
+    assert sop and all(c["category"] == "treatment" and c["context"].strip() for c in sop)

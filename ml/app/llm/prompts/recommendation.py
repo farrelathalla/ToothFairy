@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .. import citations
+from .. import citations, treatment_plan
 from . import common
 
 URGENCY_SCALE = """- **Segera** (< 1 minggu): nyeri spontan, tanda infeksi, atau pulpa terekspos.
@@ -41,6 +41,19 @@ _Satu baris per gigi terdampak — semuanya, tanpa terkecuali. Tindakan harus se
 lesi, jenis gigi (sulung vs permanen), dan usia pasien. **Prasyarat** memuat pemeriksaan yang
 harus dipastikan lebih dulu (tes vitalitas, foto periapikal, perkusi). Isi setiap baris secara
 spesifik untuk gigi tersebut._
+
+## Pilihan Gaya Perawatan
+**Opsi A — <nama opsi A persis seperti di data>:** _2-4 kalimat: untuk pasien INI, kapan opsi ini
+tepat, kelebihannya, dan syarat atau risikonya. Rujuk gigi spesifik bila relevan._
+
+**Opsi B — <nama opsi B>:** _format sama, isi khusus untuk opsi ini._
+
+**Opsi C — <nama opsi C>:** _format sama, isi khusus untuk opsi ini._
+
+**Opsi D — <nama opsi D>:** _format sama, isi khusus untuk opsi ini._
+
+**Rekomendasi:** Opsi <A/B/C/D> — _1-3 kalimat alasan berdasarkan anamnesa (nyeri, kooperasi,
+usia, riwayat menunda), sebaran lesi, dan jumlah kunjungan. Keputusan akhir pada dokter._
 
 ## Urutan Kunjungan
 _Kunjungan 1, 2, 3, ... : apa yang dikerjakan dan mengapa dalam urutan itu. Pertimbangkan
@@ -80,9 +93,15 @@ panduan penanganan sebagai bukti pendukung. Seluruh jawaban dalam **Bahasa Indon
    (vitalitas pulpa, perkusi, foto periapikal) ditulis sebagai syarat: "bila ... maka ...,
    bila tidak ... maka ...". Jangan memutuskan ekstraksi atau perawatan saluran akar secara
    final dari citra saja.
-5. **Dosis, konsentrasi, dan protokol produk hanya boleh disebut bila ada pada kutipan yang
+5. **Pilihan gaya perawatan sudah dihitung sistem.** Bagian "Pilihan Gaya Perawatan" wajib
+   membahas keempat opsi (A, B, C, D) yang diberikan, memakai nama opsi persis seperti di
+   data, lalu menutup dengan satu baris **Rekomendasi:** yang menunjuk tepat satu opsi.
+   Jangan mengubah isi tindakan sebuah opsi dan jangan menulis angka rupiah. Biaya dihitung
+   dan ditampilkan oleh aplikasi. Kolom "Tindakan utama" di tabel per gigi mengikuti opsi
+   yang Anda rekomendasikan.
+6. **Dosis, konsentrasi, dan protokol produk hanya boleh disebut bila ada pada kutipan yang
    dilampirkan.** Bila tidak ada, tulis jenis tindakannya saja tanpa angka.
-6. **Sesuaikan dengan pasien anak.** Pertimbangkan gigi sulung vs permanen, kooperasi anak,
+7. **Sesuaikan dengan pasien anak.** Pertimbangkan gigi sulung vs permanen, kooperasi anak,
    lama kursi, dan peran orang tua.
 {common.SAFETY_RULES}
 {common.NUMBER_STYLE_RULE}
@@ -129,11 +148,14 @@ def build_user(state: dict[str, Any]) -> str:
 ## Temuan detektor (rujukan angka per gigi)
 {common.evidence_block(state.get("detections"))}
 
+## Pilihan gaya perawatan (dihitung sistem dari pola dokter klinik + SOP)
+{treatment_plan.render_for_prompt(state.get("detections"), patient_name=state.get("patient_name"))}
+
 ## Bukti pendukung
 {common.evidence_note(state)}
 {revision}
 ## Tugas
 Susun rencana perawatan sesuai template. Cakup setiap gigi terdampak dengan tindakan yang
 spesifik untuk gigi tersebut, urutkan berdasarkan urgensi, jelaskan prasyarat pemeriksaan,
-dan tutup dengan batasan.
+bahas keempat pilihan gaya perawatan beserta satu rekomendasi, dan tutup dengan batasan.
 """

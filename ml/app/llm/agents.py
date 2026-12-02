@@ -23,7 +23,7 @@ from __future__ import annotations
 import logging
 import re
 
-from . import citations, icd10, openai_client, prompts, toothprofile
+from . import citations, icd10, openai_client, prompts, toothprofile, treatment_plan
 
 log = logging.getLogger(__name__)
 
@@ -35,6 +35,26 @@ _IDEM_RE = re.compile(
     re.IGNORECASE | re.MULTILINE,
 )
 _ICD_RE = re.compile(r"\bK0\d(?:\.\d)?\b")
+
+STYLE_SECTION = "## Pilihan Gaya Perawatan"
+STYLE_IDS = ("A", "B", "C", "D")
+_RECOMMENDED_RE = re.compile(r"\*\*Rekomendasi:?\*\*:?\s*Opsi\s+([A-D])\b", re.IGNORECASE)
+_RUPIAH_RE = re.compile(r"\bRp\s?\d", re.IGNORECASE)
+
+
+def style_section(markdown: str) -> str:
+    """Body of the "Pilihan Gaya Perawatan" section, or "" when absent."""
+    text = markdown or ""
+    at = text.find(STYLE_SECTION)
+    if at < 0:
+        return ""
+    return text[at + len(STYLE_SECTION):].split("\n## ", 1)[0]
+
+
+def recommended_style(markdown: str) -> str | None:
+    """The option letter the plan recommends, or None."""
+    m = _RECOMMENDED_RE.search(style_section(markdown))
+    return m.group(1).upper() if m else None
 
 
 # ── shared helpers ───────────────────────────────────────────────────────────────
@@ -146,18 +166,39 @@ _STUB_ACTION = {
 }
 
 
+def _style_stub(state: dict) -> list[str]:
+    """The four style options described from the catalog alone (no model)."""
+    options = treatment_plan.build_options(
+        state.get("detections"),
+        mode=treatment_plan.default_dentition(state.get("patient_name")),
+    )
+    if not any(o["teeth"] for o in options):
+        return []
+    lines = [STYLE_SECTION, ""]
+    for o in options:
+        lines += [f"**Opsi {o['id']} — {o['name']}:** {o['tagline']} {o['basis']} "
+                  f"Perkiraan {o['visits']} kunjungan.", ""]
+    lines += ["**Rekomendasi:** Opsi A — pendekatan utama SOP yang paling mempertahankan "
+              "struktur gigi. Pilihan akhir ditetapkan dokter setelah pemeriksaan klinis.", ""]
+    return lines
+
+
 def _recommendation_stub(state: dict) -> str:
     """Deterministic placeholder — the offline/disabled path."""
     rows = toothprofile.profiles(state.get("detections"))
     body = ["# Rekomendasi Penanganan (sementara)", ""]
     if rows:
         body += [
+            "## Rencana Perawatan per Gigi",
+            "",
             "| Gigi | Nama gigi | ICDAS | Tindakan yang diusulkan |",
             "| --- | --- | --- | --- |",
             *(f"| {r['fdi']} | {r['name']} | D{r['grade']} | "
               f"{_STUB_ACTION.get(r['grade'], 'evaluasi klinis')} |" for r in rows),
             "",
         ]
+        body += _style_stub(state)
+        body += ["## Catatan", ""]
     body += [
         "1. Prioritaskan gigi dengan derajat terberat pada kunjungan pertama.",
         "2. Konsultasikan rencana perawatan dengan dokter gigi penanggung jawab.",
@@ -221,6 +262,25 @@ def _check(state: dict) -> tuple[list[str], list[str]]:
     if missing_dx:
         reported.append("Gigi terdampak belum muncul pada diagnosis: "
                         + ", ".join(str(f) for f in missing_dx) + ".")
+
+    # The four style options and one recommendation must be discussed (the app prices them).
+    if affected and plan.strip():
+        styles = style_section(plan)
+        if not styles:
+            fixable.append("Bagian 'Pilihan Gaya Perawatan' belum ada. Bahas opsi A, B, C, D "
+                           "dan tutup dengan satu baris **Rekomendasi:** Opsi X.")
+        else:
+            absent = [i for i in STYLE_IDS
+                      if not re.search(rf"\*\*Opsi\s+{i}\b", styles)]
+            if absent:
+                fixable.append("Pilihan gaya perawatan belum membahas opsi: "
+                               + ", ".join(absent) + ".")
+            if not recommended_style(plan):
+                fixable.append("Pilihan gaya perawatan belum ditutup dengan satu baris "
+                               "**Rekomendasi:** Opsi A/B/C/D.")
+            if _RUPIAH_RE.search(styles):
+                fixable.append("Pilihan gaya perawatan memuat angka rupiah. Hapus angka biaya, "
+                               "aplikasi yang menghitungnya.")
 
     # No treatment for a tooth both detectors call absent.
     planned_missing = sorted(set(icd10.missing_fdi(state.get("detections")))

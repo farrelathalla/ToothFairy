@@ -81,6 +81,27 @@ def extract_pdf(path: Path) -> str:
     return "\n\n".join((page.extract_text() or "") for page in reader.pages)
 
 
+def read_document(doc: dict) -> str | None:
+    """A manifest document's text: a PDF under `pdfs/`, or a markdown/text file by path.
+
+    Markdown documents (the clinic SOP, `docs/*.md`) are generated from spreadsheets rather
+    than scanned, so they are read as-is; their `#` headings stay in the text, where they help
+    both the BM25 and the dense half find the right code.
+    """
+    name = str(doc["file"])
+    if name.endswith((".md", ".txt")):
+        path = settings.corpus_dir / name
+        if not path.exists():
+            log.warning("missing document %s — skipped", path)
+            return None
+        return path.read_text(encoding="utf-8")
+    pdf = settings.corpus_dir / "pdfs" / name
+    if not pdf.exists():
+        log.warning("missing PDF %s — skipped", pdf)
+        return None
+    return extract_pdf(pdf)
+
+
 def _key(doc_id: str, text: str) -> str:
     return hashlib.sha1(f"{doc_id}\x00{text}".encode()).hexdigest()
 
@@ -130,15 +151,12 @@ def build_chunks(doc_ids: list[str] | None = None) -> list[dict]:
     for doc in load_manifest():
         if doc_ids and doc["id"] not in doc_ids:
             continue
-        pdf = settings.corpus_dir / "pdfs" / doc["file"]
-        if not pdf.exists():
-            log.warning("missing PDF %s — skipped", pdf)
+        body = read_document(doc)
+        if body is None:
             continue
-
-        body = extract_pdf(pdf)
         chunks = chunker.chunk_text(body)
         if not chunks:
-            log.warning("no usable text in %s — skipped", pdf)
+            log.warning("no usable text in %s — skipped", doc["file"])
             continue
 
         blurbs = contextualize(doc, body, chunks, cache)

@@ -147,6 +147,12 @@ def build_treatment_query(state: GraphState) -> str:
         if any(51 <= r["fdi"] <= 85 for r in rows):
             parts.append("perawatan gigi sulung, manajemen perilaku anak")
         parts.append(f"{len(rows)} gigi terdampak, prioritas dan urutan kunjungan")
+        # The clinic SOP is indexed per ICD-10 code; naming the case's codes reaches its
+        # main/alternative treatment rows directly.
+        codes = sorted({r["primary"] for r in rows}
+                       | {c for r in rows for c in r["differential"]})
+        parts.append("rekomendasi tindakan utama dan alternatif SOP untuk "
+                     + ", ".join(codes))
 
     parts.append(
         "edukasi orang tua, kontrol berkala, rujukan spesialis kedokteran gigi anak"

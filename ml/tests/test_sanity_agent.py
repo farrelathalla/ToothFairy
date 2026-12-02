@@ -9,9 +9,18 @@ GOOD_DIAGNOSIS = (
     "# Diagnosis\n\n| Gigi | ICDAS | Kode |\n"
     "| 11 | D6 | K02.1 |\n| 21 | D6 | K02.1 |\n| 22 | D2 | K02.0 |\n| 36 | D4 | K02.1 |\n"
 )
+STYLES = (
+    "\n## Pilihan Gaya Perawatan\n"
+    "**Opsi A — Preventif & Minimal Invasif:** cocok bila anak kooperatif.\n\n"
+    "**Opsi B — Restoratif GIC + Perawatan Saluran Akar Bertahap:** pola klinik terbanyak.\n\n"
+    "**Opsi C — Restoratif Estetik Komposit:** estetis untuk gigi depan.\n\n"
+    "**Opsi D — Definitif: Ekstraksi Gigi Non-restorabel:** kunjungan paling sedikit.\n\n"
+    "**Rekomendasi:** Opsi B — keluhan nyeri spontan pada gigi depan.\n"
+)
 GOOD_PLAN = (
-    "# Rekomendasi\n\n| Gigi | Tindakan |\n"
+    "# Rekomendasi\n\n## Rencana Perawatan per Gigi\n| Gigi | Tindakan |\n"
     "| 11 | evaluasi pulpa |\n| 21 | restorasi |\n| 22 | pemantauan |\n| 36 | restorasi |\n"
+    + STYLES
 )
 
 
@@ -96,3 +105,39 @@ def test_citation_verification_rate_is_reported(sample_detections):
     state["diagnosis_citation_stats"] = {"claimed": 4, "verified": 3, "rejected": 1}
     md, _ = agents.sanity_agent(state)
     assert "3 dari 4 kutipan" in md and "1 dibuang" in md
+
+
+# ── treatment-style section ──────────────────────────────────────────────────────────
+
+def test_the_recommended_style_is_read_from_the_plan():
+    assert agents.recommended_style(GOOD_PLAN) == "B"
+    assert agents.recommended_style("# Rekomendasi\n") is None
+
+
+def test_a_plan_without_the_style_section_is_a_fixable_defect(sample_detections):
+    plan = GOOD_PLAN.replace(STYLES, "")
+    state = _state(sample_detections, plan=plan)
+    _, ok = agents.sanity_agent(state)
+    assert ok is False
+    assert any("Pilihan Gaya Perawatan" in f for f in state["sanity_feedback"])
+
+
+def test_a_style_option_left_out_is_named(sample_detections):
+    plan = GOOD_PLAN.replace("**Opsi C — Restoratif Estetik Komposit:** estetis untuk gigi depan.", "")
+    state = _state(sample_detections, plan=plan)
+    agents.sanity_agent(state)
+    assert any("opsi: C" in f for f in state["sanity_feedback"])
+
+
+def test_a_style_section_without_a_recommendation_is_caught(sample_detections):
+    plan = GOOD_PLAN.replace("**Rekomendasi:** Opsi B", "Pilihan diserahkan ke dokter")
+    state = _state(sample_detections, plan=plan)
+    agents.sanity_agent(state)
+    assert any("Rekomendasi" in f for f in state["sanity_feedback"])
+
+
+def test_rupiah_figures_in_the_style_section_are_rejected(sample_detections):
+    plan = GOOD_PLAN.replace("pola klinik terbanyak.", "biaya sekitar Rp 2.000.000.")
+    state = _state(sample_detections, plan=plan)
+    agents.sanity_agent(state)
+    assert any("rupiah" in f for f in state["sanity_feedback"])

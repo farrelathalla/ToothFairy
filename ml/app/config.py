@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     llm_model: str = "gpt-5.6-sol"       # diagnosis + recommendation agents
     llm_helper_model: str = "gpt-5.6-luna"  # chunk contextualizing + eval judge
     llm_effort: str = "high"             # none | low | medium | high
-    llm_max_tokens: int = 12000  # reasoning tokens bill against this; set3 emitted ~7.4k
+    llm_max_tokens: int = 16000  # reasoning tokens bill against this; the plan grew a style section
     llm_timeout_s: float = 180.0
     llm_max_retries: int = 3
     # Moderation gate on free-text patient input (omni-moderation). Off by default so
@@ -67,6 +67,8 @@ class Settings(BaseSettings):
     # Retrieval: hybrid fetches `rag_candidates`, the cross-encoder reranks to `rag_top_n`.
     rag_candidates: int = 16
     rag_top_n: int = 6
+    # No single document may fill more than this many of the top-N slots.
+    rag_max_per_doc: int = 2
 
     @property
     def corpus_dir(self) -> Path:

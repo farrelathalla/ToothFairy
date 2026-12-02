@@ -16,7 +16,7 @@ import logging
 from types import SimpleNamespace
 
 from ..config import settings
-from ..llm import graph, openai_client
+from ..llm import agents, graph, openai_client
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +57,7 @@ def run(req) -> tuple[dict[str, str], dict]:
         "recommendation_usage": state.get("recommendation_usage") or {},
         "diagnosis_citations": state.get("diagnosis_citation_stats") or {},
         "recommendation_citations": state.get("recommendation_citation_stats") or {},
+        "recommended_style": agents.recommended_style(state.get("recommendation_md") or ""),
         "sanity_ok": bool(state.get("sanity_ok")),
         "sanity_feedback": state.get("sanity_feedback") or [],
         "moderation": moderation,

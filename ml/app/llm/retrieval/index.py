@@ -137,6 +137,50 @@ def build(doc_ids: list[str] | None = None) -> dict:
     return meta
 
 
+def append(doc_ids: list[str]) -> dict:
+    """Add (or replace) only `doc_ids` in the existing index, keeping every other row as is.
+
+    A full `build()` re-extracts every PDF; a newer pypdf can shift the text of chunks that
+    did not change, which would re-pay their embeddings and contextual blurbs. Appending
+    embeds just the new documents' chunks and splices them in next to the untouched rows.
+    """
+    import numpy as np  # noqa: PLC0415
+
+    out = settings.rag_index_dir
+    records = json.loads((out / "chunks.json").read_text(encoding="utf-8"))
+    dense = np.load(out / "dense.npy")
+    if dense.shape[0] != len(records):
+        raise RuntimeError("dense.npy/chunks.json length mismatch — run a full build")
+
+    wanted = {str(d) for d in doc_ids}
+    keep = [i for i, r in enumerate(records) if str(r["doc_id"]) not in wanted]
+    new = ingest.build_chunks(list(wanted))
+    if not new:
+        raise RuntimeError(f"no chunks produced for {sorted(wanted)}")
+    vectors = _embed_cached([ingest.indexable(r) for r in new])
+    if vectors is None:
+        raise RuntimeError("BGE-M3 unavailable: cannot embed the appended documents")
+
+    arr = np.asarray(vectors, dtype="float32")
+    arr /= np.clip(np.linalg.norm(arr, axis=1, keepdims=True), 1e-9, None)
+    merged = np.concatenate([dense[keep], arr], axis=0)
+    records = [records[i] for i in keep] + new
+
+    (out / "chunks.json").write_text(
+        json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    np.save(out / "dense.npy", merged)
+    meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    meta.update(
+        n_chunks=len(records),
+        n_docs=len({r["doc_id"] for r in records}),
+        built_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    )
+    (out / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    _invalidate()
+    return meta | {"appended_chunks": len(new)}
+
+
 def _invalidate() -> None:
     global _loaded
     with _lock:
@@ -213,6 +257,29 @@ def _bm25_ranking(query: str, rows: list[int], bm25, limit: int) -> list[int]:
     return [i for i in ranked[:limit] if scores[i] > 0]
 
 
+def _diversify(ranked: list[tuple[int, float]], records: list[dict], k: int) -> list[tuple[int, float]]:
+    """Top-`k` in rank order, at most `rag_max_per_doc` chunks from any one document.
+
+    One long, keyword-dense document (the SOP, the clinic practice summary) can otherwise
+    take most of a small top-N and push the guideline evidence out. Chunks skipped by the cap
+    only come back if there are not enough other documents to fill `k`.
+    """
+    cap = max(1, settings.rag_max_per_doc)
+    per_doc: dict[str, int] = {}
+    picked: list[tuple[int, float]] = []
+    spill: list[tuple[int, float]] = []
+    for i, score in ranked:
+        doc = str(records[i]["doc_id"])
+        if per_doc.get(doc, 0) < cap:
+            per_doc[doc] = per_doc.get(doc, 0) + 1
+            picked.append((i, score))
+        else:
+            spill.append((i, score))
+        if len(picked) == k:
+            return picked
+    return picked + spill[: k - len(picked)]
+
+
 def retrieve(
     query: str,
     k: int | None = None,
@@ -256,11 +323,12 @@ def retrieve(
         scores = models.rerank(query, [ingest.indexable(records[i]) for i in shortlist])
 
     if scores is not None:
-        ranked = sorted(zip(shortlist, scores), key=lambda p: -p[1])[:k]
+        ranked = sorted(zip(shortlist, scores), key=lambda p: -p[1])
     else:
         # RRF scores are tiny (~0.03); expose them on a comparable 0..1-ish scale.
         best = max(fused.values())
-        ranked = [(i, fused[i] / best) for i in shortlist[:k]]
+        ranked = [(i, fused[i] / best) for i in shortlist]
+    ranked = _diversify(ranked, records, k)
 
     out = []
     for i, score in ranked:

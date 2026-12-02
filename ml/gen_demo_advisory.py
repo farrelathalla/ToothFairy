@@ -7,6 +7,9 @@ it is what lets a fresh clone show complete demo cases with **no API key and no 
 weights** — the database itself is never committed, so seeding is the only place these can be
 restored from. Existing files are skipped unless `--force` is passed, so a run interrupted
 part-way never re-pays for work already done.
+
+The standalone (no-backend) web build shows the reference case `demo-set3`; its documents are
+also written to `web/public/standalone/advisory.json` so both copies always match.
 """
 from __future__ import annotations
 
@@ -22,6 +25,8 @@ from app.llm import agents, graph, openai_client, toothprofile  # noqa: E402
 
 SEED = REPO_ROOT / "assets" / "seed"
 OUT = SEED / "advisory"
+STANDALONE = REPO_ROOT / "web" / "public" / "standalone" / "advisory.json"
+STANDALONE_CASE = "demo-set3"
 
 
 def main(argv: list[str]) -> int:
@@ -63,11 +68,19 @@ def main(argv: list[str]) -> int:
                             ("recommendation", "recommendation_md"),
                             ("sanity", "sanity_md")):
             (OUT / f"{spec['id']}-{kind}.md").write_text(out[field], encoding="utf-8")
+        if spec["id"] == STANDALONE_CASE:
+            STANDALONE.write_text(json.dumps({
+                "diagnosis_md": out["diagnosis_md"],
+                "recommendation_md": out["recommendation_md"],
+                "sanity_md": out["sanity_md"],
+            }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
         print(f"  done in {time.time() - started:.0f}s · "
               f"passages {len(out.get('rag') or [])}/{len(out.get('rag_treatment') or [])} · "
               f"citations {out.get('diagnosis_citation_stats')} · "
-              f"sanity_ok={out.get('sanity_ok')} {out.get('sanity_feedback') or ''}", flush=True)
+              f"sanity_ok={out.get('sanity_ok')} {out.get('sanity_feedback') or ''} · "
+              f"style=Opsi {agents.recommended_style(out['recommendation_md'])} · "
+              f"retry={out.get('_sanity_loops')}", flush=True)
         for key in ("diagnosis_error", "recommendation_error"):
             if out.get(key):
                 print(f"  ! {key}: {out[key]}", flush=True)
