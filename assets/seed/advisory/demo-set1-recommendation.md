@@ -2,89 +2,91 @@
 
 ## Prioritas & Triase
 
-1. **Gigi 37: Cepat (1-4 minggu)** karena lesi D6 disertai nyeri saat mengunyah pada sisi yang sesuai dengan keluhan. **Gigi 37 harus menjadi fokus tindakan pada kunjungan pertama**, setelah vitalitas, perkusi, dan kondisi periapikal diperiksa.
-2. **Gigi 46: Cepat (1-4 minggu)** karena lesi D6 sangat dalam meskipun belum bergejala. Periksa pada kunjungan pertama dan lakukan stabilisasi bila kooperasi serta waktu kursi memungkinkan.
-3. **Gigi 38, 14, 16, dan 12: Terjadwal (1-3 bulan)** karena merupakan lesi dentin D3 tanpa gejala akut. Gigi 38 diperiksa lebih awal dalam kelompok ini karena berada di sisi keluhan.
-4. **Gigi 44: Pemantauan** karena D2 masih berupa lesi email non-kavitasi yang berpotensi dikendalikan secara non-invasif.
+1. **Gigi 37, Cepat** karena lesi D6 disertai nyeri saat mengunyah dan berisiko melibatkan pulpa. Gigi ini menjadi fokus kunjungan pertama untuk konfirmasi identitas, tes vitalitas, perkusi, palpasi, dan foto periapikal sebelum tindakan.
+2. **Gigi 46, Cepat** karena lesi D6 berpotensi mendekati pulpa meskipun tidak bergejala dan belum memiliki koroborasi panoramik.
+3. **Gigi 38, Terjadwal** karena lesi klinis D3 berada pada regio keluhan, walaupun panoramik hanya memperlihatkan lesi setara D2 sekitar 1%.
+4. **Gigi 16, Terjadwal** karena terdapat satu lesi dentin tersembunyi seluas sekitar 6% area gigi dan mencakup sekitar 50% lebar mahkota.
+5. **Gigi 14, Terjadwal** karena lesi D3 didukung grader dan segmentasi, tanpa gejala akut.
+6. **Gigi 12, Terjadwal** karena lesi D3 telah mencapai dentin, tetapi ukuran dan koroborasi radiografis belum tersedia.
+7. **Gigi 44, Pemantauan** karena lesi D2 masih terbatas pada email dan tidak dilaporkan berkavitas.
 
-Belum ada dasar untuk kategori **Segera**, karena tidak dilaporkan nyeri spontan, pembengkakan, infeksi, atau pulpa terekspos. Bila salah satu temuan tersebut didapatkan saat pemeriksaan, prioritas gigi terkait berubah menjadi **Segera**. Perawatan saluran akar pada D6 dilakukan hanya bila memang dibutuhkan berdasarkan diagnosis pulpa, bukan semata-mata berdasarkan citra.[^1]
+Kunjungan pertama diarahkan pada gigi 37. Gigi 46 juga perlu dinilai pada kunjungan yang sama bila toleransi dan kooperasi Bima memungkinkan.
 
 ## Rencana Perawatan per Gigi
 
 | Gigi (FDI) | Nama gigi | ICDAS | Tindakan utama | Alternatif | Urgensi | Prasyarat / catatan |
 | --- | --- | --- | --- | --- | --- | --- |
-| 37 | molar dua rahang bawah kiri | D6 | Bila pulpa vital, gigi dapat direstorasi, dan tidak ada kelainan periapikal, lakukan pengendalian karies selektif, perlindungan pulpa sesuai temuan, lalu restorasi kedap dengan SIK atau resin sesuai lokasi lesi. | Bila pulpa terekspos tetapi masih dapat dipertahankan, pilih terapi pulpa vital menurut jenis gigi; bila non-vital atau terdapat kelainan periapikal, pertimbangkan perawatan endodontik atau rujukan. Bila ternyata gigi sulung tidak dapat direstorasi, ekstraksi baru dipertimbangkan setelah hubungan akar, benih pengganti, dan waktu erupsi dinilai. | **Cepat (1-4 minggu)**; menjadi **Segera** bila ditemukan paparan pulpa atau infeksi | Verifikasi label 37 karena tidak lazim pada usia 6 tahun. Nilai vitalitas, perkusi, palpasi, mobilitas, nyeri menggigit, restorabilitas, dan foto periapikal; bandingkan defek klinis D6 dengan radiolusensi panoramik D3 sekitar 6,0% area gigi. |
-| 46 | molar satu rahang bawah kanan | D6 | Bila gigi vital, tidak nyeri perkusi, dan struktur mahkota masih memadai, lakukan pembuangan dentin terinfeksi secara selektif, proteksi pulpa berdasarkan kedalaman aktual, serta restorasi yang menutup lesi. | Bila kooperasi terbatas tetapi tidak ada indikasi terapi pulpa, dapat digunakan restorasi interim SIK atau ART; bila respons pulpa abnormal, nekrosis, atau lesi apikal ditemukan, lakukan terapi pulpa/endodontik yang sesuai atau rujuk. | **Cepat (1-4 minggu)**; berubah menjadi **Segera** apabila pemeriksaan menemukan infeksi atau pulpa terbuka | Konfirmasi bahwa gigi ini benar molar permanen pertama dan nilai perkembangan akar. Lakukan tes vitalitas, perkusi, palpasi, pemeriksaan jaringan lunak, serta foto periapikal karena defek D6 belum memiliki korroborasi radiografis yang dilaporkan. |
-| 38 | molar tiga rahang bawah kiri | D3 | Bila pemeriksaan menunjukkan lesi dentin aktif atau berkavitas, lakukan restorasi minimal invasif dengan SIK atau resin sesuai akses, kelembapan, dan kooperasi anak. | Bila permukaan ternyata utuh, dapat dibersihkan, dan tidak aktif, pilih remineralisasi serta pemantauan; sealant dapat dipertimbangkan bila fokus berada pada pit atau fisur yang berisiko. | **Terjadwal (1-3 bulan)** | Penomoran molar tiga sangat tidak lazim pada usia 6 tahun sehingga identitas gigi wajib diverifikasi. Periksa vitalitas dan perkusi karena berada di sisi keluhan, serta gunakan radiograf terarah bila perlu untuk menjelaskan perbedaan D3 klinis dengan D2 panoramik sekitar 1,3% area gigi. |
-| 14 | premolar satu rahang atas kanan | D3 | Bila lesi terkonfirmasi aktif dan sudah berkavitas ke dentin, lakukan ekskavasi konservatif dan restorasi langsung dengan SIK atau resin komposit menurut posisi permukaan. | Bila belum berkavitas dan mudah dibersihkan, lakukan kontrol non-invasif, fluor topikal, dan observasi ketat; ART dapat dipilih bila manipulasi konvensional tidak ditoleransi. | **Terjadwal (1-3 bulan)** | Verifikasi identitas gigi karena premolar pertama biasanya belum erupsi pada usia ini. Tentukan lokasi dan luas klinis yang belum terukur, periksa vitalitas/perkusi bila lesi tampak dalam, dan lakukan radiograf terarah bila dicurigai permukaan proksimal. |
-| 16 | molar satu rahang atas kanan | D3 | Bersihkan dan keringkan permukaan, lalu konfirmasi lesi tersembunyi dengan radiograf yang sesuai. Bila email tetap utuh dan lesi stabil, lakukan pengendalian non-invasif serta sealant bila pit-fisur menjadi jalur lesi. | Bila terdapat kavitas atau perkembangan dentin aktif, buka secara konservatif dan lakukan restorasi minimal invasif dengan bahan yang sesuai kontrol kelembapan. | **Terjadwal (1-3 bulan)** | Terdapat satu fokus di tepi mahkota, rasio karies 0,061, radiolusensi D3 sekitar 6,1% area gigi, dan fokus terbesar mencakup sekitar 50% lebar mahkota di bawah email utuh. Nilai vitalitas dan perkusi; foto bitewing atau proyeksi terarah diperlukan untuk menentukan kedalaman aktual. |
-| 12 | insisivus lateral rahang atas kanan | D3 | Bila kavitas dentin terkonfirmasi pada permukaan halus, lakukan restorasi langsung dengan resin komposit atau SIK sesuai kebutuhan estetik, isolasi, dan kemampuan anak bertahan di kursi. | Bila lesi tidak berkavitas dan dapat dibersihkan, lakukan remineralisasi serta pemantauan; tindakan restoratif ditunda selama lesi tetap stabil. | **Terjadwal (1-3 bulan)** | Pastikan identitas gigi dan permukaan yang terkena karena luas, warna, serta letak fokus belum terukur. Tes vitalitas dan perkusi dilakukan bila kedalaman klinis atau gejala mengarah ke pulpa; foto periapikal diperlukan bila ada riwayat trauma atau kecurigaan perubahan akar. |
-| 44 | premolar satu rahang bawah kanan | D2 | Lakukan perawatan non-invasif berupa kontrol plak, fluor topikal sesuai penilaian risiko, serta pemantauan perubahan email setelah permukaan dibersihkan dan dikeringkan. | Bila lesi berada pada pit atau fisur dalam, pertimbangkan sealant; bila kemudian menjadi berkavitas atau meluas ke dentin, evaluasi kebutuhan restorasi. | **Pemantauan** | Verifikasi penomoran karena premolar bawah biasanya belum erupsi pada usia 6 tahun. Dokumentasikan lokasi, warna, dan aktivitas lesi D2 yang belum terukur; tes vitalitas, perkusi, atau foto periapikal tidak rutin diperlukan kecuali timbul gejala atau dicurigai lesi proksimal. |
+| 37 | Molar dua rahang bawah kiri | D6 | Pulpotomi atau terapi pulpa vital dilanjutkan tumpatan GIC bila pulpa masih vital, perdarahan dapat dikendalikan, dan gigi dapat direstorasi | Bila ditemukan nekrosis atau penyakit periapikal, pertimbangkan perawatan saluran akar. Bila struktur tidak dapat direstorasi, ekstraksi menjadi pilihan terakhir setelah menilai kebutuhan penjaga ruang | Cepat | Konfirmasi identitas dan jenis gigi karena nomor 37 tidak lazim pada usia 6 tahun. Lakukan tes vitalitas, perkusi, palpasi, mobilitas, pemeriksaan retakan, serta foto periapikal. Panoramik menunjukkan lesi setara D3 sekitar 6% area gigi meskipun penilaian klinis tetap D6 dan K02.1 |
+| 46 | Molar satu rahang bawah kanan | D6 | Pulpotomi dilanjutkan tumpatan GIC bila gigi vital, perdarahan pulpa terkontrol, dan sisa jaringan mendukung restorasi | Bila pulpa nekrotik maka beralih ke perawatan saluran akar. Bila gigi terbukti non-restorabel maka ekstraksi dapat dipertimbangkan dengan evaluasi dampak terhadap ruang dan erupsi | Cepat | Lakukan tes vitalitas, perkusi, palpasi, mobilitas, dan foto periapikal karena D6 hanya didukung grader tanpa koroborasi panoramik. Nilai pembentukan akar bila gigi ini permanen. Diagnosis dipertahankan K02.1 sampai ada bukti klinis lain |
+| 38 | Molar tiga rahang bawah kiri | D3 | Ekskavasi konservatif dan tumpatan GIC setelah lokasi serta kavitas dikonfirmasi | Tumpatan resin komposit dapat dipilih bila isolasi kering memadai. Bila pemeriksaan ulang menunjukkan lesi nonkavitasi yang dapat dikendalikan, lakukan remineralisasi dan pengawasan aktif | Terjadwal | Verifikasi penomoran karena gigi 38 tidak lazim pada usia 6 tahun. Lakukan tes vitalitas, perkusi, pemeriksaan visual setelah pembersihan, serta foto periapikal atau bitewing sesuai lokasi. Panoramik menunjukkan lesi setara D2 sekitar 1% area gigi, lebih dangkal daripada ICDAS D3 dan K02.1 |
+| 16 | Molar satu rahang atas kanan | D3 | Tumpatan GIC dengan pengambilan jaringan karies secara konservatif | Resin komposit dapat dipertimbangkan jika batas lesi dapat diakses dan isolasi tetap kering | Terjadwal | Lakukan tes vitalitas dan perkusi. Gunakan foto bitewing atau periapikal untuk memastikan kedalaman serta hubungan dengan pulpa sebelum membuka email yang tampak utuh. Terdapat satu fokus tersembunyi seluas sekitar 6% area gigi yang mencakup sekitar 50% lebar mahkota dan tetap berkode K02.1 |
+| 14 | Premolar satu rahang atas kanan | D3 | Tumpatan GIC setelah konfirmasi klinis kavitas dan pembersihan selektif jaringan karies | Tumpatan resin komposit menjadi alternatif bila kebutuhan estetik tinggi dan kooperasi memungkinkan isolasi yang baik | Terjadwal | Verifikasi identitas karena gigi 14 tidak lazim telah erupsi pada usia 6 tahun. Lakukan tes vitalitas, perkusi, dan foto periapikal atau bitewing untuk menilai kedalaman. Luas, warna, dan letak fokus belum terukur meskipun grader serta segmentasi mendukung D3 dan K02.1 |
+| 12 | Insisivus lateral rahang atas kanan | D3 | Tumpatan GIC konservatif setelah batas dentin yang terlibat dipastikan | Resin komposit dapat dipilih untuk hasil sewarna gigi bila isolasi dan kooperasi mencukupi | Terjadwal | Pastikan apakah penomoran menunjuk gigi sulung atau permanen. Lakukan tes vitalitas, perkusi, pemeriksaan permukaan proksimal, serta foto periapikal bila diperlukan. Tidak tersedia ukuran kuantitatif maupun koroborasi radiografis untuk lesi D3 berkode K02.1 ini |
+| 44 | Premolar satu rahang bawah kanan | D2 | Fissure sealant bila lesi berada pada pit atau fisur dan permukaan tidak berkavitas | Bila lokasi bukan pit atau fisur, lakukan remineralisasi disertai pemantauan. Restorasi dipertimbangkan hanya jika kemudian terbukti berkavitas atau membesar | Pemantauan | Verifikasi identitas gigi karena nomor 44 tidak lazim pada usia 6 tahun. Lakukan pemeriksaan visual pada permukaan bersih dan kering, tes vitalitas serta perkusi sebagai data dasar, dan radiograf bila dicurigai komponen proksimal. Luas dan lokasi lesi K02.0 belum terukur. Sealant pit dan fisur memiliki dukungan tinjauan sistematis, termasuk pembahasan untuk gigi sulung. |
 
-ART dapat menjadi pilihan minimal invasif pada anak dengan toleransi perawatan terbatas karena menggunakan instrumen tangan untuk membuang dentin lunak dan SIK untuk melindungi pulpa serta mengendalikan perkembangan karies.[^2]
+## Pilihan Gaya Perawatan
+
+**Opsi A — Preventif & Minimal Invasif:** Pendekatan ini paling sesuai untuk mempertahankan jaringan gigi pada Bima, terutama melalui sealant gigi 44, tumpatan GIC pada gigi D3, serta terapi pulpa vital pada gigi 37 dan 46 bila syarat klinis terpenuhi. Pengambilan karies selektif dengan bahan SIK ditujukan untuk membatasi perkembangan lesi dan melindungi pulpa.[^1] Risikonya adalah pulpotomi tidak tepat bila pulpa telah nekrotik, perdarahan tidak terkendali, atau gigi tidak dapat direstorasi.
+
+**Opsi B — Restoratif GIC + Perawatan Saluran Akar Bertahap:** Opsi ini menyediakan tumpatan GIC untuk seluruh lesi dan perawatan saluran akar multi-kunjungan pada gigi 37 serta 46. Pendekatan tersebut lebih tepat bila pemeriksaan menunjukkan pulpa tidak dapat dipertahankan tetapi kedua gigi masih restorabel. Kekurangannya adalah enam kunjungan dan beberapa sesi saluran akar dapat meningkatkan beban kursi bagi anak yang belum pernah dirawat.
+
+**Opsi C — Restoratif Estetik Komposit:** Opsi ini berguna bila kebutuhan estetik gigi 12 menjadi pertimbangan dan Bima mampu mempertahankan isolasi kering. Gigi 37 serta 46 tetap memerlukan perawatan saluran akar bertahap menurut isi opsi ini, bukan terapi pulpa vital. Waktu kerja, tuntutan isolasi, dan jumlah kunjungan lebih tinggi daripada pendekatan minimal invasif.
+
+**Opsi D — Definitif: Ekstraksi Gigi Non-restorabel:** Opsi ini memiliki jumlah kunjungan paling sedikit, tetapi hanya tepat bila gigi 37 atau 46 terbukti tidak dapat direstorasi setelah pemeriksaan langsung dan radiografis. Pencabutan tidak boleh dipilih hanya berdasarkan citra D6. Bila gigi sulung posterior dicabut dini, kebutuhan penjaga ruang harus dinilai setelah identitas dan perkembangan erupsi dipastikan.
+
+**Rekomendasi:** Opsi A — Preventif & Minimal Invasif. Bima hanya mengalami nyeri ringan yang dipicu mengunyah, tanpa nyeri spontan atau tanda infeksi, sehingga upaya mempertahankan pulpa dan struktur gigi layak diprioritaskan. Lima kunjungan dapat dibagi menjadi sesi singkat untuk anak yang belum memiliki pengalaman perawatan. Keputusan akhir tetap pada dokter gigi setelah pemeriksaan pulpa, restorabilitas, dan identitas setiap gigi.
 
 ## Urutan Kunjungan
 
-1. **Kunjungan 1:** bangun komunikasi dengan anak, verifikasi odontogram dan jenis gigi, lakukan pemeriksaan klinis lengkap serta penilaian risiko karies. Fokuskan tes vitalitas, perkusi, palpasi, jaringan lunak, dan foto periapikal pada **37**; kendalikan lesi atau lakukan restorasi sementara/definitif bila syarat klinis terpenuhi. Periksa **46** pada sesi yang sama dan stabilisasi hanya bila anak masih kooperatif.
-2. **Kunjungan 2, masih dalam 1-4 minggu:** selesaikan perawatan **37** bila dilakukan bertahap, kemudian tangani **46** berdasarkan diagnosis pulpa dan restorabilitas. Batasi tindakan invasif pada satu gigi bila toleransi anak menurun.
-3. **Kunjungan 3, dalam 1-3 bulan:** evaluasi dan tangani **38** karena berada di sisi keluhan. Perbedaan kedalaman klinis dan panoramik harus diselesaikan sebelum preparasi.
-4. **Kunjungan 4, dalam 1-3 bulan:** tangani **14** dan konfirmasi lesi tersembunyi **16** dalam satu kuadran; lakukan satu atau dua tindakan sesuai lama kursi dan kooperasi.
-5. **Kunjungan 5, paling lambat 3 bulan:** tangani **12**, lakukan terapi non-invasif pada **44**, aplikasikan tindakan pencegahan yang terindikasi, dan dokumentasikan kondisi awal semua lesi.
-6. Bila pada kunjungan mana pun ditemukan pulpa terekspos, pembengkakan, pus, fistula, atau nyeri spontan, hentikan urutan elektif dan dahulukan gigi tersebut sebagai **Segera**.
+1. **Kunjungan 1:** Bangun adaptasi perilaku dengan pendekatan tell-show-do. Verifikasi diagram gigi dan fokus pada gigi 37 melalui tes vitalitas, perkusi, palpasi, mobilitas, serta foto periapikal. Bila pulpa vital, perdarahan terkontrol, dan gigi restorabel, lakukan pulpotomi dan tumpatan GIC. Bila syarat tidak terpenuhi, stabilkan sesuai temuan dan susun perawatan saluran akar atau ekstraksi kondisional.
+2. **Kunjungan 2:** Evaluasi gigi 46 dengan pemeriksaan pulpa dan foto periapikal. Lakukan pulpotomi dan tumpatan GIC bila memenuhi syarat terapi pulpa vital. Hindari sesi terlalu panjang jika Bima menunjukkan penurunan kooperasi.
+3. **Kunjungan 3:** Konfirmasi gigi 16 dengan radiograf terarah, lalu restorasi GIC. Tangani gigi 14 pada sesi yang sama hanya bila penomoran telah diverifikasi dan toleransi anak masih baik.
+4. **Kunjungan 4:** Restorasi GIC pada gigi 12. Verifikasi gigi 38 dan restorasi dengan GIC bila lesi D3 klinis serta kavitas terkonfirmasi.
+5. **Kunjungan 5:** Bersihkan dan keringkan gigi 44, kemudian lakukan fissure sealant bila letaknya sesuai. Lengkapi aplikasi topikal, instruksi kebersihan mulut, konseling diet, dan evaluasi seluruh restorasi.
 
 ## Pencegahan & Pengendalian Risiko
 
-- Lakukan penilaian risiko karies yang mencakup frekuensi makanan/minuman manis, kebiasaan menyikat gigi, penggunaan pasta gigi berfluorida, kebersihan sela gigi, serta paparan fluor sebelumnya.
-- Berikan fluor topikal sesuai hasil penilaian risiko; konsentrasi tidak ditentukan karena tidak tersedia dalam kutipan.
-- Pertimbangkan sealant pada pit dan fisur yang dalam atau berisiko, terutama setelah lokasi lesi **16** dan **44** dipastikan. Pedoman mendukung fluor, sealant, perbaikan kebersihan mulut, dan pola diet pada pasien dengan risiko sedang sampai tinggi.[^2]
-- Orang tua membantu penyikatan menggunakan pasta gigi berfluorida, terutama sebelum tidur, serta membersihkan daerah yang belum mampu dijangkau anak dengan baik.
-- Kurangi frekuensi camilan lengket, makanan manis, dan minuman bergula di antara waktu makan; utamakan air putih.
-- Bagi tindakan menjadi kunjungan singkat, gunakan penguatan positif, dan mulai dari prosedur yang paling mudah ditoleransi setelah nyeri terkendali.
+- Lakukan penilaian risiko karies individual yang mencakup plak, paparan fluorida, frekuensi makanan atau minuman manis, kebiasaan ngemil, aliran saliva, dan pengalaman karies keluarga.
+- Berikan aplikasi fluor topikal sesuai hasil penilaian risiko dan protokol klinik.
+- Pertimbangkan sealant pada pit dan fisur gigi lain yang dalam setelah pemeriksaan langsung, terutama molar permanen yang baru erupsi.
+- Orang tua membantu penyikatan dengan pasta gigi berfluorida dua kali sehari. Untuk anak usia 6 tahun, AAPD menyebut pengawasan orang tua dan jumlah pasta gigi sebesar kacang polong.[^2]
+- Kurangi frekuensi paparan makanan dan minuman bergula, terutama di antara waktu makan dan sebelum tidur.
+- Bersihkan sela gigi dengan alat bantu yang sesuai ketika kontak antargigi sudah rapat.
+- Catat kepatuhan keluarga dan kondisi kebersihan mulut pada setiap kunjungan agar interval kontrol dapat disesuaikan.
 
 ## Edukasi untuk Pasien & Orang Tua
 
-- Lubang di geraham kiri bawah perlu diperiksa lebih dahulu karena sudah menimbulkan rasa cenut-cenut saat mengunyah.
-- Nyeri yang masih ringan tidak selalu berarti kerusakannya ringan; dua geraham memiliki lubang yang dinilai dalam.
-- Bantu Bima menyikat seluruh permukaan gigi dengan pasta gigi berfluorida, khususnya sebelum tidur.
-- Batasi seberapa sering Bima ngemil atau minum manis di luar waktu makan.
-- Jangan memasukkan obat, bahan tajam, atau ramuan ke dalam lubang gigi.
-- Hadiri seluruh kontrol meskipun nyeri sudah hilang, karena beberapa lesi tidak menimbulkan keluhan.
+- Dua geraham memiliki lubang sangat dalam. Keduanya perlu diperiksa lebih dahulu untuk mengetahui apakah saraf gigi masih dapat dipertahankan.
+- Nyeri saat menggigit pada sisi kiri kemungkinan berasal dari gigi 37, tetapi penyebab pastinya baru dapat dipastikan setelah pemeriksaan langsung dan foto terarah.
+- Beberapa gigi lain sudah terkena lapisan dalam walaupun belum terasa sakit. Gigi tersebut tetap perlu ditambal agar kerusakan tidak bertambah.
+- Gigi 44 baru menunjukkan kerusakan awal pada lapisan luar. Bagian ini berpeluang dikendalikan dengan perlindungan permukaan, fluor, kebersihan yang baik, dan pemantauan.
+- Orang tua perlu membantu menyikat seluruh permukaan gigi, mengawasi makanan manis, dan memastikan jadwal kunjungan diselesaikan.
+- Sebutkan kepada anak bahwa perawatan akan dilakukan bertahap dalam sesi singkat. Hindari menggunakan kata-kata yang menakutkan sebelum kunjungan.
 
 ## Tanda Bahaya (Red Flags)
 
-Pasien perlu segera kembali atau dirujuk bila muncul:
-
-- pembengkakan pada gusi, pipi, rahang, atau sekitar mata;
-- demam, lemas, sulit membuka mulut, menelan, atau bernapas;
-- nyeri spontan, nyeri malam, atau nyeri menetap yang tidak hanya terjadi saat mengunyah;
-- benjolan bernanah, fistula, rasa tidak enak terus-menerus, atau keluarnya pus;
-- gigi menjadi sangat goyang atau sakit saat disentuh;
-- trauma pada gigi atau wajah, terutama bila disertai perdarahan, perubahan posisi gigi, atau kehilangan kesadaran.
+Pasien perlu kembali segera atau dirujuk bila timbul pembengkakan pada gusi atau wajah, demam, nyeri spontan atau menetap, nyeri yang membangunkan saat tidur, sulit membuka mulut, sulit menelan, keluar nanah, fistula, gigi semakin goyang, atau terjadi trauma. Bila pulpa terekspos atau muncul tanda infeksi, urgensi berubah menjadi **Segera**.
 
 ## Tindak Lanjut & Kontrol
 
-- **Kontrol awal setelah perawatan D6:** nilai perubahan nyeri, kemampuan mengunyah, vitalitas, perkusi, jaringan lunak, dan integritas restorasi.
-- **Evaluasi 3 bulan:** periksa adanya kavitas baru, perkembangan lesi **44**, perubahan radiografis lesi tersembunyi **16** bila terindikasi, kondisi restorasi, vitalitas gigi yang dirawat, dan kelainan periradikuler.[^1]
-- Bila risiko karies masih tinggi atau kebersihan mulut buruk, pertahankan kontrol lebih rapat berdasarkan kondisi klinis dan perilaku anak.
-- Foto radiograf lanjutan hanya dilakukan berdasarkan indikasi, seperti gejala baru, perubahan vitalitas, kecurigaan lesi proksimal, atau kebutuhan menilai jaringan periapikal.
-- Setelah penyakit terkendali, interval berikutnya ditentukan dari penilaian risiko karies individual, bukan hanya dari jumlah restorasi.
+- **Sekitar 1 minggu setelah terapi pulpa:** nilai nyeri, kemampuan mengunyah, perkusi, jaringan lunak, dan integritas tumpatan gigi 37 atau 46.
+- **Kontrol 3 bulan:** nilai perkembangan lesi gigi 44, munculnya kavitas baru, kebocoran atau kehilangan restorasi, status pulpa gigi yang dirawat, kebersihan mulut, dan kepatuhan diet.
+- **Kontrol berikutnya berdasarkan risiko:** tentukan interval setelah penilaian risiko karies lengkap. Radiograf ulang hanya dilakukan bila ada indikasi klinis atau untuk memantau lesi yang tidak dapat dinilai langsung.
+- **Setiap kontrol:** periksa erupsi gigi permanen, kebutuhan sealant tambahan, perubahan gejala, dan kooperasi anak.
 
 ## Batasan Rencana Ini
 
-- Diagnosis, kode ICD-10, dan derajat ICDAS dipertahankan sebagaimana diberikan; rencana ini tidak menetapkan ulang diagnosis.
-- Belum tersedia pemeriksaan langsung mengenai aktivitas lesi, keberadaan kavitas, vitalitas pulpa, nyeri perkusi, mobilitas, restorabilitas, oklusi, kondisi jaringan lunak, dan perkembangan akar.
-- Label **12, 14, 37, 38, dan 44** tidak lazim untuk gigi yang telah erupsi pada usia 6 tahun. Identitas gigi serta status sulung atau permanen harus dipastikan sebelum tindakan definitif.
-- Panoramik tidak cukup untuk menetapkan diagnosis pulpa atau perubahan apikal dini. Diskordansi pada **37** dan **38**, serta tidak adanya korroborasi radiografis **46**, memerlukan pemeriksaan terarah.
-- Luas, warna, dan letak fokus pada sebagian besar gigi tidak terukur; ketiadaan angka tidak berarti jaringan normal.
-- Detektor AI memiliki recall terbatas. Gigi yang tidak terlihat pada foto dianggap sehat kecuali dikonfirmasi panoramik, sedangkan pit dan fisur tertutup debris, lesi proksimal, serta lesi di bawah restorasi dapat terlewat.
-- Tingkat risiko karies, diet, paparan fluor, kebersihan mulut, dan kooperasi anak belum dinilai secara formal.
-- Pemilihan antara terapi pulpa, endodontik, restorasi, rujukan, atau ekstraksi hanya dapat diputuskan oleh dokter gigi setelah pemeriksaan klinis dan radiografis lengkap.
+Identitas FDI gigi 37, 38, 14, dan 44 harus diverifikasi karena tidak lazim telah erupsi pada usia 6 tahun. Penetapan ICDAS dan kode ICD-10 tetap mengikuti diagnosis yang diberikan, termasuk ketidaksesuaian D6 klinis dengan gambaran D3 sekitar 6% pada gigi 37 serta D3 klinis dengan D2 sekitar 1% pada gigi 38.
+
+Status vitalitas, reversibilitas inflamasi pulpa, nekrosis, kondisi periapikal, retakan, restorabilitas, dan tahap pembentukan akar belum dapat ditentukan. Karena itu, pulpotomi, perawatan saluran akar, atau ekstraksi tetap bersyarat pada pemeriksaan klinis dan foto periapikal.
+
+Panoramik terbatas untuk menilai kedalaman karies dan perubahan periapikal awal. Aktivitas lesi, lokasi permukaan, luas kavitas, dan warna tidak tersedia untuk sebagian besar gigi. Gigi 16 hanya terdeteksi pada panoramik sehingga memerlukan konfirmasi radiograf terarah dan pemeriksaan klinis sebelum preparasi.
+
+Detektor AI memiliki recall terbatas. Gigi yang tidak terlihat pada foto dianggap sehat kecuali dikonfirmasi panoramik, tetapi anggapan tersebut tidak menyingkirkan penyakit. Pit dan fisur yang tertutup debris, lesi proksimal, serta lesi di bawah restorasi dapat luput. Rencana ini merupakan masukan untuk klinisi dan keputusan akhir berada pada dokter gigi setelah pemeriksaan langsung.
 
 ## Rujukan
 
 [^1]: **PNPK Tata Laksana Karies Gigi (Kemenkes RI, 2025)** — https://kemkes.go.id/app_asset/file_content_download/1737348723678dd6738d8127.20848648.pdf
-    > Restorasi penutupan pit dan fisura dengan SIK; restorasi resin komposit pada lesi permukaan halus; perlindungan pulpa pada karies dentin dalam (D5); perawatan saluran akar bila dibutuhkan (D6).
-    > Evaluasi 3 bulan; evaluasi adanya kavitas/lesi karies baru; cek vitalitas pulpa padagigi yang direstorasi; evaluasi kelainan periradikuler (dental radiograf).
-[^2]: **PNPK Tata Laksana Karies Gigi (Kemenkes RI, 2025)** — https://kemkes.go.id/app_asset/file_content_download/1737348723678dd6738d8127.20848648.pdf
-    > Perawatan ART ini merupakan perawatan restoratif dengan teknik minimal invasif yang dilakukan dengan cara membuang jaringan dentin lunak dan terdemineralisasi menggunakan instrument tangan, tujuan pengambilan karies selektif adalah untuk mencegah perkembangan karies lebih lanjut dan melindungi pulp…
-    > Pada evaluasi faktor risiko karies sedang sampai tinggi, adanya lesi pada pit dan fisura atau adanya pit dan fisura yang dalam dapat dilakukan penutupan ( pit and fissure sealant), dengan pemberian Fluor sesuai dengan indikasi (Tabel 3.5), dan meningkatkan kebersihan gigi dan mulut pasien serta pol…
+    > instrument tangan, tujuan pengambilan karies selektif adalah untuk mencegah perkembangan karies lebih lanjut dan melindungi pulpa gigi dengan menggunakan bahan biomaterial Semen Ionomer Kaca (SIK).
+[^2]: **AAPD Best Practices: Caries-Risk Assessment and Management (2022)** — https://www.aapd.org/media/Policies_Guidelines/BP_CariesRiskAssessment.pdf
+    > Notes for caries management pathways table: T wice daily brushing: Parental supervision of a pea-size amount of fluoridated toothpaste for children 6 years of age.

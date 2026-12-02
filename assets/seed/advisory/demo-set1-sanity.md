@@ -6,4 +6,4 @@ Tidak ada kontradiksi terdeteksi:
 - Seluruh kode ICD-10 berasal dari tabel resmi.
 - Tidak ada jawaban berulang antar gigi.
 
-Sitasi diagnosis: 4 dari 4 kutipan terverifikasi verbatim terhadap dokumen sumber.
+Sitasi diagnosis: 3 dari 3 kutipan terverifikasi verbatim terhadap dokumen sumber.
