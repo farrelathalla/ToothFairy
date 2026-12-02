@@ -272,6 +272,41 @@ export function parseReport(markdown) {
   return { title, intro: linkCitations(intro.join("\n").trim()), sections: out, sources };
 }
 
+// "Pilihan Gaya Perawatan": one bold-led paragraph per option, then the recommendation.
+const STYLE_TITLE = /gaya perawatan/i;
+const STYLE_ITEM = /^\*\*Opsi\s+([A-D])\b\s*[—–:-]?\s*([^*]*?)\s*:?\s*\*\*\s*:?\s*([\s\S]*)$/;
+const STYLE_RECOMMENDATION = /^\*\*Rekomendasi\s*:?\s*\*\*\s*:?\s*Opsi\s+([A-D])\b\s*[—–:.-]?\s*([\s\S]*)$/i;
+
+export const isStyleSection = (section) => STYLE_TITLE.test(section?.title || "");
+
+/**
+ * The model's discussion of the four treatment styles → `{ options: {A: {title, text}}, recommended, reason }`,
+ * or null when the plan has no such section (older documents, the offline stub of a case with
+ * no affected teeth). The options themselves — procedures and prices — are computed by
+ * `lib/treatment/plan.js`; this is only the prose about them.
+ */
+export function parseStyleNarrative(markdown) {
+  const report = parseReport(markdown);
+  const section = report.sections.find(isStyleSection);
+  if (!section) return null;
+  const options = {};
+  let recommended = null;
+  let reason = "";
+  for (const para of section.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)) {
+    const flat = para.replace(/\s*\n\s*/g, " ");
+    const rec = STYLE_RECOMMENDATION.exec(flat);
+    if (rec) {
+      recommended = rec[1].toUpperCase();
+      reason = rec[2].trim();
+      continue;
+    }
+    const m = STYLE_ITEM.exec(flat);
+    if (m) options[m[1].toUpperCase()] = { title: m[2].replace(/[:：]\s*$/, "").trim(), text: m[3].trim() };
+  }
+  if (!Object.keys(options).length && !recommended) return null;
+  return { options, recommended, reason, sources: report.sources };
+}
+
 /** Section index holding a given tooth (per-tooth table or notes), or -1. */
 export function sectionForTooth(report, fdi) {
   const f = String(fdi);

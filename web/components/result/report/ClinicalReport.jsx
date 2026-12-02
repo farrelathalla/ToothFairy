@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Database, Rows3, ShieldCheck, SquareStack } from "lucide-react";
 
-import { parseReport, sectionForTooth } from "@/lib/report";
+import { isStyleSection, parseReport, sectionForTooth } from "@/lib/report";
 import { cn } from "@/lib/utils";
 import { CitationProvider, Md } from "./Citations";
 import { AlertSection, SourceList, ToothNotes, ToothTable, VisitTimeline } from "./Sections";
@@ -70,8 +70,10 @@ export default function ClinicalReport({
   const rootRef = useRef(null);
   const railRef = useRef(null);
 
+  // The treatment-style discussion is shown with its options and costs in the planner
+  // (`TreatmentPlanner`), next to the choices it argues about, not a second time here.
   const sections = useMemo(
-    () => report.sections.filter((s) => showMeta || s.kind !== "sources"),
+    () => report.sections.filter((s) => (showMeta || s.kind !== "sources") && !isStyleSection(s)),
     [report, showMeta]
   );
   const hasMeta = report.sources.length > 0 || sections.length !== report.sections.length;

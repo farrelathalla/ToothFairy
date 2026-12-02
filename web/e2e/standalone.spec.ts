@@ -35,6 +35,42 @@ test("a fresh device's history holds the reference result, and it opens only onc
   await expect(page.getByText(/Diagnosis per Gigi/i).first()).toBeVisible({ timeout: 30_000 });
 });
 
+test("the doctor compares treatment styles and gets a cost estimate", async ({ page }) => {
+  await loginAsDoctor(page);
+  await page.getByRole("link", { name: new RegExp(REFERENCE_PATIENT.replace(/[().]/g, "\\$&")) }).click();
+  await expect(page.getByRole("status", { name: "Membuka hasil analisis" })).toHaveCount(0, { timeout: 60_000 });
+
+  await page.getByRole("button", { name: "Opsi & Biaya" }).click();
+  const options = page.getByRole("radiogroup", { name: "Pilihan gaya perawatan" });
+  await expect(options.getByRole("radio")).toHaveCount(4);
+
+  // The bundled plan was generated with the model: it recommends exactly one style, which
+  // is preselected. The reference patient is 7, so teeth are priced as a mixed dentition.
+  await expect(page.getByText(/^Rekomendasi AI: Opsi [A-D]$/)).toBeVisible();
+  await expect(options.getByRole("radio", { checked: true })).toHaveCount(1);
+  await expect(page.getByLabel("Perhitungan jenis gigi")).toHaveValue("campuran");
+
+  // Same totals the Python and JS engines pin for set3.
+  await expect(page.getByTestId("style-total-A")).toHaveText("Rp10.444.500");
+  await expect(page.getByTestId("style-total-B")).toHaveText("Rp21.420.500");
+  await expect(page.getByTestId("style-total-C")).toHaveText("Rp20.972.500");
+  await expect(page.getByTestId("style-total-D")).toHaveText("Rp8.120.500");
+
+  await page.getByTestId("style-option-A").click();
+  await expect(page.getByTestId("cost-total")).toHaveText("Rp10.444.500");
+  await expect(page.getByTestId("cost-tooth-11")).toContainText("Pulpotomi");
+
+  // Leaving out the fluoride session lowers the total by its tariff (Rp174.000).
+  await page.getByLabel(/Aplikasi fluor topikal/).uncheck();
+  await expect(page.getByTestId("cost-total")).toHaveText("Rp10.270.500");
+
+  // The choice survives a reload.
+  await page.reload();
+  await expect(page.getByRole("status", { name: "Membuka hasil analisis" })).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.getByTestId("style-option-A")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("cost-total")).toHaveText("Rp10.270.500");
+});
+
 test("a case runs from anamnesa to results and lands in the history", async ({ page }) => {
   await loginAsDoctor(page);
 

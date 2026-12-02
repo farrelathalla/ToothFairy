@@ -29,6 +29,12 @@ fills in a short anamnesa. ToothFairy then:
 5. **Writes the clinical documents** — a per-tooth ICD-10 diagnosis correlated with the
    patient's complaint, and a conditional treatment plan — each grounded in a dental
    literature corpus with **machine-verified** citations.
+6. **Offers four treatment styles and prices them** — preventive/minimally invasive, GIC with
+   staged root-canal care, aesthetic composite, and extraction of non-restorable teeth —
+   distilled from how the clinic's own dentists treat each diagnosis and from its ICD-10/ICDAS
+   SOP. The model explains each style for this patient and recommends one; the dentist picks,
+   can move single teeth to another style, and gets an itemised cost estimate from the clinic
+   tariff (prices are computed, never generated).
 
 Everything is in Indonesian, mobile-first, and installable as a PWA.
 

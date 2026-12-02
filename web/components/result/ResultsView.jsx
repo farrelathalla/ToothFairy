@@ -14,6 +14,7 @@ import {
   Microscope,
   MousePointerClick,
   Stethoscope,
+  Wallet,
   X,
 } from "lucide-react";
 
@@ -28,6 +29,7 @@ import ModelGallery from "@/components/result/ModelGallery";
 import AnamnesaSummary from "@/components/result/AnamnesaSummary";
 import LlmDiagnosis from "@/components/result/LlmDiagnosis";
 import LlmRecommendation from "@/components/result/LlmRecommendation";
+import TreatmentPlanner from "@/components/result/TreatmentPlanner";
 
 // 3D + examiner are client-only (three.js has no SSR).
 const Teeth3D = dynamic(() => import("@/components/three/Teeth3D"), { ssr: false });
@@ -38,6 +40,7 @@ const NAV = [
   { id: "ringkasan", label: "Ringkasan", icon: ChartColumn },
   { id: "diagnosis", label: "Diagnosis Awal", icon: Stethoscope },
   { id: "perawatan", label: "Perawatan", icon: ClipboardList },
+  { id: "biaya", label: "Opsi & Biaya", icon: Wallet },
   { id: "foto", label: "Foto & AI", icon: Images },
   { id: "anamnesa", label: "Anamnesa", icon: MessageSquareText },
 ];
@@ -385,6 +388,18 @@ export default function ResultsView({ caseData, detections, base, onModelReady, 
                 focus={focus}
                 onShowTooth={showTooth}
                 grades={grades}
+              />
+            </Reveal>
+          </section>
+
+          <section id="biaya" className="scroll-mt-32" aria-label="Opsi perawatan dan estimasi biaya">
+            <Reveal>
+              <TreatmentPlanner
+                caseId={caseData.id}
+                patientName={caseData.patient_name}
+                detections={detections}
+                recommendationMd={caseData.recommendation_md}
+                onShowTooth={showTooth}
               />
             </Reveal>
           </section>
