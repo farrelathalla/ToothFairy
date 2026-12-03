@@ -99,7 +99,7 @@ export default function LoginPage() {
             <LogoMark motion="intro" className="h-16 w-auto drop-shadow-[0_10px_24px_rgba(4,49,98,0.22)]" />
           </div>
           <h1 className="mt-5 text-2xl font-semibold tracking-tight animate-rise" style={{ "--i": 3 }}>
-            Masuk ke Dentaloupe<span className="text-[hsl(var(--brand-grey))]">-XAI</span>
+            Masuk ToothFairy
           </h1>
           <p className="mt-1.5 max-w-[17rem] text-sm text-muted-foreground animate-rise" style={{ "--i": 4 }}>
             Deteksi karies &amp; rekonstruksi gigi 3D untuk dokter gigi

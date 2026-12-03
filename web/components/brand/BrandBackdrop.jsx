@@ -1,8 +1,8 @@
 import { LogoWatermark } from "./Logo";
 
 /**
- * Page ornament behind every screen: abstract, translucent grey pieces of the Dentaloupe mark
- * (a lens ring, the glasses cropped by the edge, a glint), as dr Gilang asked, so the
+ * Page ornament behind every screen: abstract, translucent grey pieces of the brand mark
+ * (a ring, the ToothFairy tooth cropped by the edge, a crescent), as dr Gilang asked, so the
  * background is not flat white and any screenshot carries the brand. Fixed, decorative,
  * below all content and never interactive.
  */
@@ -21,7 +21,7 @@ export default function BrandBackdrop() {
         <path d="M58 92a44 44 0 0 1 40-38 36 36 0 0 0-30 50z" fill="currentColor" opacity="0.8" />
       </svg>
 
-      {/* The glasses, cropped by the bottom-left corner. */}
+      {/* The tooth, cropped by the bottom-left corner. */}
       <div className="dl-drift-slow absolute -bottom-24 -left-28 w-[420px] sm:w-[620px]">
         <LogoWatermark className="h-auto w-full -rotate-12 !text-[hsl(var(--brand-grey))] opacity-[0.08]" />
       </div>

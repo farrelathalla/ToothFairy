@@ -35,7 +35,7 @@ function useSmoothPercent(target, ceiling = target) {
   return Math.min(100, Math.floor(Math.max(shown, 0)));
 }
 
-/** The Dentaloupe glasses in "scan" mode (glints circling the lenses) inside a slow orbit ring. */
+/** The ToothFairy mark in "scan" mode (a gleam sweeping the tile) inside a slow orbit ring. */
 function ScanMark() {
   return (
     <div className="relative flex h-28 w-28 items-center justify-center">

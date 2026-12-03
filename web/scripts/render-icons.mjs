@@ -1,11 +1,11 @@
 /**
- * Renders the PWA / favicon PNGs from the Dentaloupe mark in components/brand/logoPaths.js.
+ * Renders the PWA / favicon PNGs from the ToothFairy mark in components/brand/logoPaths.js.
  *
  *   node scripts/render-icons.mjs
  *
  * Uses Playwright's headless Chromium (already a dev dependency) as the SVG rasteriser.
- * "any" icons are the navy glasses on a white rounded tile; maskable and Apple icons are
- * full-bleed white with the mark kept inside the maskable safe zone.
+ * "any" icons are the white tooth on a blue rounded tile with a transparent margin; maskable
+ * and Apple icons fill the whole canvas, the tooth kept inside the maskable safe zone.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,36 +14,35 @@ import { chromium } from "@playwright/test";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const src = readFileSync(path.join(root, "components/brand/logoPaths.js"), "utf8");
-const pick = (name) => new RegExp(`export const ${name} =\\s*"([^"]+)"`).exec(src)[1];
-const NAVY = pick("BRAND_NAVY");
-const GREY = pick("BRAND_GREY");
-const BODY = pick("MARK_NAVY");
-const GLINT = pick("MARK_GLINT");
-const [vx, vy, vw, vh] = pick("MARK_VIEWBOX").split(" ").map(Number);
+const BLUE = /export const BRAND_BLUE = "([^"]+)"/.exec(src)[1];
+const TOOTH = /export const TOOTH =([\s\S]*?);/
+  .exec(src)[1]
+  .match(/"([^"]*)"/g)
+  .map((part) => part.slice(1, -1))
+  .join("");
 
-/** @param {{bleed:boolean, scale:number}} o  scale = mark width as a share of the icon */
-function svg({ bleed, scale }) {
+/** The tooth is drawn in the 512 × 512 icon space; a full-bleed tile gets a smaller tooth. */
+function svg({ bleed }) {
   const S = 512;
-  const w = S * scale;
-  const k = w / vw;
-  const tx = (S - w) / 2 - vx * k;
-  const ty = (S - vh * k) / 2 - vy * k;
+  const tooth = bleed
+    ? `<g transform="translate(256 256) scale(0.875) translate(-256 -256)"><path d="${TOOTH}" fill="#fff"/></g>`
+    : `<path d="${TOOTH}" fill="#fff"/>`;
+  const tile = bleed
+    ? `<rect width="${S}" height="${S}" rx="110" fill="${BLUE}"/>`
+    : `<rect x="30" y="30" width="452" height="452" rx="110" fill="${BLUE}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="100%" height="100%">
-    <rect width="${S}" height="${S}" rx="${bleed ? 0 : 116}" fill="#fff"/>
-    <g transform="translate(${tx} ${ty}) scale(${k})">
-      <path d="${BODY}" fill="${NAVY}" fill-rule="evenodd"/>
-      <path d="${GLINT}" fill="${GREY}" fill-rule="evenodd"/>
-    </g>
+    ${tile}
+    ${tooth}
   </svg>`;
 }
 
 const OUT = [
-  ["public/icons/icon-192.png", 192, { bleed: false, scale: 0.78 }],
-  ["public/icons/icon-512.png", 512, { bleed: false, scale: 0.78 }],
-  ["public/icons/maskable-192.png", 192, { bleed: true, scale: 0.62 }],
-  ["public/icons/maskable-512.png", 512, { bleed: true, scale: 0.62 }],
-  ["public/icons/apple-touch-icon.png", 180, { bleed: true, scale: 0.7 }],
-  ["public/favicon-32.png", 32, { bleed: false, scale: 0.9 }],
+  ["public/icons/icon-192.png", 192, { bleed: false }],
+  ["public/icons/icon-512.png", 512, { bleed: false }],
+  ["public/icons/maskable-192.png", 192, { bleed: true }],
+  ["public/icons/maskable-512.png", 512, { bleed: true }],
+  ["public/icons/apple-touch-icon.png", 180, { bleed: true }],
+  ["public/favicon-32.png", 32, { bleed: false }],
 ];
 
 // PW_CHANNEL=msedge (or chrome) uses an installed browser instead of Playwright's own download.

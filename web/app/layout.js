@@ -11,15 +11,15 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  applicationName: "Dentaloupe-XAI",
-  title: "Dentaloupe-XAI · Deteksi Karies & Rekonstruksi 3D",
+  applicationName: "ToothFairy",
+  title: "ToothFairy · Deteksi Karies & Rekonstruksi 3D",
   description:
     "Deteksi karies anak dan rekonstruksi gigi 3D interaktif dari citra intraoral & panoramik",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Dentaloupe-XAI",
+    title: "ToothFairy",
   },
   icons: {
     icon: [
